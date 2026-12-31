@@ -1,0 +1,11 @@
+install.packages(c("rio", "car", "FSA", "effsize", "e1071"))
+library(rio)
+library(car)
+library(FSA)
+library(effsize)
+library(e1071)
+
+data <- import("Data/Raw/marketing_channel_dataset.csv")
+dim(data)
+str(data)
+head(data)
