@@ -9,3 +9,7 @@ data <- import("Data/Raw/marketing_channel_dataset.csv")
 dim(data)
 str(data)
 head(data)
+library(tidyverse)
+glimpse(data)
+View(data)
+
