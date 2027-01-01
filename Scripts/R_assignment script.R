@@ -68,3 +68,24 @@ boxplot(data$Monthly_Sales_BDT_Thousand,
 boxplot(data$Conversion_Rate_Percent,
         main = "Conversion Rate", ylab = "Percent")
 par(mfrow = c(1, 1))
+
+str(data)
+table(data$Marketing_Channel)
+table(data$Region)
+
+# Change data type
+
+data<-data%>%
+  mutate(Satisfaction_Level=factor(if_else(Customer_Satisfaction_1to10>=7, "High","Low"),
+                                   levels = c("Low","High")
+                                   ))
+##Remove wrong variable    
+data <- data %>%
+  dplyr::select(-satisfaction_lavel)
+
+names(data)
+table(data$Satisfaction_Level)
+round(prop.table(table(data$Satisfaction_Level)) * 100, 3)
+
+#View data level
+str(data)
